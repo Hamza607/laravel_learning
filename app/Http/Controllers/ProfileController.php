@@ -37,5 +37,27 @@ class ProfileController extends Controller
         'profile' => $profile
     ], 200);
 }
+public function update(Request $request)
+{
+    $validated = $request->validate([
+        'phone' => 'nullable|string|max:20',
+        'address' => 'nullable|string|max:255',
+    ]);
+
+    $profile = $request->user()->profile;
+
+    if (!$profile) {
+        return response()->json([
+            'message' => 'Profile not found'
+        ], 404);
+    }
+
+    $profile->update($validated);
+
+    return response()->json([
+        'message' => 'Profile updated successfully',
+        'profile' => $profile
+    ]);
+}
    
 }

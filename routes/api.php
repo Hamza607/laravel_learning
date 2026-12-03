@@ -35,6 +35,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::post('/profile', [ProfileController::class, 'store']);
 Route::get('/profile', [ProfileController::class, 'show']);
+Route::put('/profile', [ProfileController::class, 'update']);
 
 
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -46,7 +47,7 @@ Route::get('/profile', [ProfileController::class, 'show']);
 
     // profile routes
     Route::get('/profile', [AuthController::class, 'profile']);
-    Route::put('/profile', [AuthController::class, 'updateProfile']);
+    // Route::put('/profile', [AuthController::class, 'updateProfile']);
     Route::delete('/account', [AuthController::class, 'deleteAccount']);
     Route::post('/logout-all', [AuthController::class, 'logoutAll']);
 });
